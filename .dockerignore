@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!app/
+!app/**
+!examples/
+!examples/guide.txt
+!examples/paired_demo.csv
+**/__pycache__/
+**/*.pyc
