@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HoloLab · Research workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="#papers"><img src="/static/mark.svg" width="36" height="36" alt="">HoloLab</a>
+    <nav aria-label="Workspace"><a href="#papers">Ask papers</a><a href="#experiment">Experiment</a><a href="#history">Run history</a></nav>
+    <a class="api" href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="banner">
+      <div><div class="eyebrow"><span></span> HOLOGRAPHIC COMMUNICATION</div><h1 id="title">Ask your papers</h1>
+      <p id="subtitle">Find a passage, check its source or run a comparison.</p></div>
+      <svg id="wave" aria-hidden="true" viewBox="0 0 470 180" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <section id="papers" class="grid">
+      <div class="stack">
+        <form class="panel" id="questionForm">
+          <div class="row"><h2><label for="question">Your question</label></h2>
+            <label class="toggle"><input type="checkbox" id="ai"> Local AI</label>
+          </div>
+          <textarea id="question" rows="3" required minlength="2" maxlength="600" placeholder="Ask a question about your sources">Why does factorized transmission reduce bandwidth?</textarea>
+          <div class="row formActions"><span id="modeInfo" class="hint">Direct excerpts · No model required</span>
+            <button class="primary" id="askBtn" type="submit">Ask HoloLab <span>↑</span></button>
+          </div>
+        </form>
+        <article class="panel" id="answerBox" hidden aria-live="polite">
+          <div class="row"><h2 id="answerTitle">Answer</h2><span id="answerTag" class="badge"></span></div>
+          <div id="warnings"></div><p id="answer"></p>
+          <button type="button" id="seeRun" class="secondary" hidden>Open comparison ↗</button>
+          <div id="sourceList"></div><div id="trace" class="hint"></div>
+        </article>
+        <div id="suggestions">
+          <h3>Try another question</h3>
+          <button type="button" class="suggest">What counts as a distortion outage?</button>
+          <button type="button" class="suggest">How does an adaptive controller choose an action?</button>
+          <button type="button" class="suggest">Run a comparison of fixed and adaptive policies.</button>
+        </div>
+      </div>
+      <aside class="stack">
+        <div class="panel">
+          <div class="row"><h2>Sources</h2><span id="count" class="badge"></span></div>
+          <p class="hint">Choose what to search.</p>
+          <div id="library"></div>
+          <input type="file" id="file" accept=".txt,.pdf" hidden>
+          <button type="button" id="upload">＋ &nbsp; Add a paper</button>
+          <p id="uploadStatus" class="hint" role="status">Searchable PDF or TXT · Up to 15 MiB</p>
+        </div>
+        <div class="tip"><h3>First exercise</h3><p>Upload <b>sample_upload.txt</b> from the examples folder. Ask “What colour is the calibration target?” Check the source and try removing the file.</p></div>
+      </aside>
+    </section>
+    <section id="experiment" class="grid inverse" hidden>
+      <aside class="stack">
+        <form class="panel" id="params">
+          <h2>Run settings</h2>
+          <label for="budget">Soft budget <small>kB / step</small></label>
+          <input id="budget" type="number" min="5" max="200" step="any" value="40" required>
+          <label for="steps">Steps <small>10–1,000</small></label>
+          <input id="steps" type="number" min="10" max="1000" value="120" required>
+          <label for="seed">Random seed <small>0–999,999</small></label>
+          <input id="seed" type="number" min="0" max="999999" value="42" required>
+          <button type="submit" class="primary" id="runBtn">Run comparison <span>→</span></button>
+          <p class="hint">These settings also apply to runs started from Ask papers.</p>
+        </form>
+        <div class="tip"><h3>Change one thing</h3><p>Try budgets of 20, 40 and 80 kB. Keep the seed and step count fixed. Which setting best balances outages and data use?</p></div>
+      </aside>
+      <div class="stack">
+        <div id="intro" class="panel">
+          <span class="badge">Synthetic data</span>
+          <h2>When is a larger update worth it?</h2>
+          <p>The fixed policy sends a 24 kB view update at every step. The adaptive policy chooses the action with the lowest combined cost of error and data.</p>
+          <dl><dt>Reuse · 0 kB</dt><dd>Keep the last view and carry forward all the drift.</dd>
+          <dt>View update · 24 kB</dt><dd>Correct 65% of the current drift.</dd>
+          <dt>Refresh · 64 kB</dt><dd>Reset the error to zero, even if it costs more than the budget.</dd></dl>
+          <p class="hint">Both policies see the same motion. This small teaching model does not reproduce the PhD experiments.</p>
+        </div>
+        <article id="results" class="panel" hidden aria-live="polite">
+          <div class="row"><h2 id="runTitle"></h2><span class="badge">Synthetic data</span></div>
+          <p id="config" class="hint"></p>
+          <div id="metrics"></div>
+          <div class="row plotTitle"><h3>Normalized error</h3><span class="hint">Dashed line = 0.05</span></div>
+          <svg id="chart" viewBox="0 0 600 202" role="img" aria-label="Normalized error by time step for both policies"></svg>
+          <p id="interpretation"></p>
+          <div class="exports"><a class="secondary" id="reportLink" download>Download report ↓</a><a class="secondary" id="csvLink" download>Paired CSV ↓</a></div>
+          <p id="note" class="hint"></p>
+        </article>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <div class="panel"><div class="row"><h2>Saved comparisons</h2><a href="#experiment" class="secondary">New run →</a></div>
+        <div id="past"></div>
+      </div>
+    </section>
+    <footer><span>HoloLab · Research workspace</span><span id="workspace">Local SQLite storage</span></footer>
+  </main>
+</body>
+</html>

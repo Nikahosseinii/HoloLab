@@ -1,0 +1,11 @@
+Factorized transmission reduces bandwidth by separating scene information shared across views from information specific to each camera view. If only the viewpoint changes, a receiver can reuse cached scene features. The sender can transmit a smaller view update instead of sending the full representation again. The saving from factorization depends on how often the shared features need refreshing.
+
+An adaptive controller can choose among reuse, a view update and a full refresh. Reuse costs no new payload in the simulator but can leave stale information. A view update corrects part of the mismatch. A full refresh costs more data and resets most of the error. The fixed baseline sends a view update at every step.
+
+A distortion outage occurs when the normalized error exceeds 0.05 in this teaching example. The outage rate is the fraction of steps above that threshold. An error equal to 0.05 is within the threshold. Exceeding the transmission budget is a separate event that measures payload rather than distortion.
+
+In the synthetic experiment the budget is a soft target measured in decimal kilobytes per step. The adaptive policy may exceed it to address large changes. Keep the random seed and number of steps fixed when comparing budgets so that both runs see the same motion.
+
+A paired comparison evaluates both policies on the same sequence of changes. A random seed makes the synthetic sequence reproducible. Consecutive errors can be correlated, so treating every time step as an independent trial can overstate the statistical evidence.
+
+Active inference uses a generative model and beliefs about hidden states to guide action selection. HoloLab uses a simplified decision rule for teaching. This simulator does not implement a full active inference controller, generate holograms or reproduce measurements from a research paper.
